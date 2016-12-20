@@ -1,5 +1,3 @@
-# Common Classes, Properties and Interfaces
-
 Commonly used classes, global properties and their corresponding interfaces.
 
 ## Global Properties
