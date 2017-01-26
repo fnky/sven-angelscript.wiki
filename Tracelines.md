@@ -29,4 +29,25 @@ There are a number of traces that can be performed:
 |void TraceToss(edict_t@ pEntity, edict_t@ pEntityToIgnore, TraceResult& out traceResult)|Traces a toss. This simulates tossing the entity using its current origin, velocity, angular velocity, angles and gravity. Note that this does not use the same code as MOVETYPE_TOSS, and may return different results.|Uses the given entity's bounds.
 |bool TraceMonsterHull(edict_t@ pEntity, const Vector& in vecStart, const Vector& in vecEnd, IGNORE_MONSTERS igmon, edict_t@ pEntityToIgnore, TraceResult& out ptr)|Performs a trace using the given entity's mins and maxs. This can be any entity, not just monsters. Returns true if the trace was entirely in a solid object, or if it hit something.|Uses the given entity's bounds.
 |void TraceModel(const Vector& in vecStart, const Vector& in vecEnd, int iHullNumber, edict_t@ pEntityToIgnore, TraceResult& out ptr)|Similar to TraceHull, but will instead perform a trace in the given world hull using the given entity's model's hulls. For studio models this will use the model's hitboxes.|If the given entity's model is a studio model, uses its hitboxes. If it's a brush model, the brush model's hull for the given hull number is used (this may differ if custom brush hull sizes are in use). Otherwise, the entity bounds are converted into a hull.
-|string TraceTexture(edict_t@ pEntity, const Vector& in vecStart, const Vector& in vecEnd)|Used to get the name of a texture. The given entity must have a brush model set. If the traceline intersects the model, the name of the texture of the surface it intersected is returned. Otherwise, returns an empty string.|Uses point based bounds (zeroed out mins and maxs)
+|string TraceTexture(edict_t@ pEntity, const Vector& in vecStart, const Vector& in vecEnd)|Used to get the name of a texture. The given entity must have a brush model set. If the traceline intersects the model, the name of the texture of the surface it intersected is returned. Otherwise, returns an empty string.|Uses point based bounds (zeroed out mins and maxs)|
+
+### IGNORE_MONSTERS enum
+|Constant|Purpose|
+|---|---|
+|dont_ignore_monsters|Don't ignore monsters.|
+|ignore_monsters|Ignore monsters.|
+|missile|The traceline bounds are set to mins -15, -15, -15 and maxs 15, 15, 15. Otherwise, the bounds are specified by the traceline operation.|
+
+### IGNORE_GLASS enum
+|Constant|Purpose|
+|---|---|
+|dont_ignore_glass|Don't ignore glass.|
+|ignore_glass|Ignore glass.|
+
+### HULL_NUMBER enum
+|Constant|Hull #|Default Mins|Default Maxs|Default Size|
+|---|---|---|---|---|
+|point_hull|0|0, 0, 0|0, 0, 0|0x0x0|
+|human_hull|1|-16, -16, -36|16, 16, 36|32x32x72|
+|large_hull|2|-32, -32, -32|32, 32, 32|64x64x64|
+|head_hull|3|-16, -16, -18|16, 16, 18|32x32x36|
